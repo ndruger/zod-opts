@@ -362,7 +362,7 @@ export function likesOptionArg(
   arg: string,
   options: InternalOption[],
 ): boolean {
-  if (arg === "--") {
+  if (arg === "-" || arg === "--") {
     return false;
   }
   const normalizedArg = arg.split("=")[0];
