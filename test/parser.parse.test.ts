@@ -210,6 +210,39 @@ describe("complex", () => {
     }>();
   });
 
+  test("keeps a lone dash as a positional argument", () => {
+    const parsed = parser()
+      .args([{ name: "files", type: z.array(z.string()).default([]) }])
+      .parse(["-"]);
+    expect(parsed.files).toEqual(["-"]);
+  });
+
+  test.each(["-o", "--output"])("accepts a lone dash after %s", (flag) => {
+    const parsed = parser()
+      .options({ output: { type: z.string(), alias: "o" } })
+      .parse([flag, "-"]);
+    expect(parsed.output).toBe("-");
+  });
+
+  test("parses hexadecimal numbers in options and positional arguments", () => {
+    const parsed = parser()
+      .options({
+        count: { type: z.number() },
+        ids: { type: z.array(z.number()) },
+      })
+      .args([
+        { name: "start", type: z.number() },
+        { name: "offsets", type: z.array(z.number()) },
+      ])
+      .parse(["--ids", "0xA", "-2", "--count=0x10", "0x20", "0xFF", "1.5"]);
+    expect(parsed).toEqual({
+      count: 16,
+      ids: [10, -2],
+      start: 32,
+      offsets: [255, 1.5],
+    });
+  });
+
   test("returns parsed args when variable positional string exist", () => {
     const parsed = parser()
       .args([{ name: "pos", type: z.string().array() }])

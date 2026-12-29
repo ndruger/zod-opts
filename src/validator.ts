@@ -42,7 +42,7 @@ export function validateCandidateValue(
         ) {
           return undefined;
         }
-        return { value: value.map((item) => parseFloat(item)) };
+        return { value: value.map(Number) };
     }
   }
 
@@ -62,7 +62,7 @@ export function validateCandidateValue(
       if (value === undefined || !isNumericValue(value)) {
         return undefined;
       }
-      return { value: parseFloat(value) };
+      return { value: Number(value) };
     case "boolean":
       if (value !== undefined) {
         // --flag=10 is invalid
@@ -89,7 +89,7 @@ export function validatePositionalCandidateValue(
           return undefined;
         }
         return {
-          value: value.map((v) => parseFloat(v)),
+          value: value.map(Number),
         };
     }
   }
@@ -101,7 +101,7 @@ export function validatePositionalCandidateValue(
       if (!isNumericValue(value as string)) {
         return undefined;
       }
-      return { value: parseFloat(value as string) };
+      return { value: Number(value) };
   }
 }
 
